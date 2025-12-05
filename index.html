@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TWST Shop</title>
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="shop-container">
+        <header class="shop-header">
+            <div class="logo">
+                <h1><i class="fas fa-store"></i> TWST Shop</h1>
+                <p>Your one-stop shop for awesome products</p>
+            </div>
+            <div class="header-actions">
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="shop-content">
+            <aside class="shop-sidebar">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="categories">
+                    <h3><i class="fas fa-filter"></i> Categories</h3>
+                    <ul id="categoryList">
+                        <li class="active" data-category="all">All Products</li>
+                        <li data-category="electronics">Electronics</li>
+                        <li data-category="clothing">Clothing</li>
+                        <li data-category="accessories">Accessories</li>
+                        <li data-category="games">Games</li>
+                    </ul>
+                </div>
+                
+                <div class="price-filter">
+                    <h3><i class="fas fa-dollar-sign"></i> Price Range</h3>
+                    <input type="range" id="priceRange" min="0" max="1000" value="1000">
+                    <div class="price-values">
+                        <span>$0</span>
+                        <span>$<span id="maxPrice">1000</span></span>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="shop-main">
+                <div class="products-header">
+                    <h2>Featured Products</h2>
+                    <div class="sort-options">
+                        <select id="sortSelect">
+                            <option value="newest">Newest First</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="name">Name A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Cart Modal -->
+        <div id="cartModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+                    <div class="cart-total">
+                        <strong>Total: $<span id="cartTotal">0.00</span></strong>
+                    </div>
+                    <div class="cart-actions">
+                        <button class="btn btn-secondary close-cart">Continue Shopping</button>
+                        <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="shop.js"></script>
+</body>
+</html>
